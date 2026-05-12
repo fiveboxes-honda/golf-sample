@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>サンプルゴルフ倶楽部 | SAMPLE GOLF CLUB GOLF CLUB</title>
+<meta name="description" content="京都・南丹の丘陵に広がる18ホール。1986年開場、京都クラウンレディース開催コース。京都縦貫道・園部ICから8分。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Shippori+Mincho:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --c-bg: #f5f1e8;
+    --c-bg-paper: #faf7ef;
+    --c-bg-deep: #0d2818;
+    --c-bg-deep2: #143a23;
+    --c-ink: #1a1a18;
+    --c-ink-soft: #4a4a45;
+    --c-ink-mute: #8a8a82;
+    --c-line: rgba(26,26,24,0.12);
+    --c-line-soft: rgba(26,26,24,0.06);
+    --c-accent: #2d5a3d;
+    --c-accent-light: #b8c89c;
+    --c-gold: #a08754;
+    --c-cream: #f0ebd8;
+    --font-serif: 'Shippori Mincho', 'Cormorant Garamond', serif;
+    --font-display: 'Cormorant Garamond', 'Shippori Mincho', serif;
+    --font-sans: 'Noto Sans JP', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--c-ink);
+    background: var(--c-bg);
+    line-height: 1.8;
+    font-weight: 300;
+    font-feature-settings: "palt";
+    letter-spacing: 0.03em;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  svg.icon { width: 1em; height: 1em; vertical-align: -0.125em; fill: currentColor; flex-shrink: 0; }
+
+  /* === HEADER === */
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: grid; grid-template-columns: auto 1fr auto;
+    align-items: center; gap: 40px;
+    padding: 16px 36px;
+    background: rgba(245,241,232,0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--c-line-soft);
+    transition: padding 0.3s ease;
+  }
+  .site-header.scrolled { padding: 10px 36px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 40px; height: 40px;
+    border: 1px solid var(--c-accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 18px;
+    color: var(--c-accent); font-weight: 500;
+    position: relative; flex-shrink: 0;
+  }
+  .brand-mark::after {
+    content: ''; position: absolute; inset: 3px;
+    border: 0.5px solid var(--c-accent); border-radius: 50%;
+    opacity: 0.4;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-en { font-family: var(--font-display); font-size: 13px; letter-spacing: 0.22em; color: var(--c-accent); font-weight: 500; }
+  .brand-jp { font-family: var(--font-serif); font-size: 10px; color: var(--c-ink-soft); letter-spacing: 0.06em; margin-top: 3px; }
+  .nav { display: flex; justify-content: center; gap: 28px; }
+  .nav a {
+    font-size: 12px; letter-spacing: 0.18em;
+    color: var(--c-ink); position: relative; padding: 4px 0;
+    transition: color 0.25s ease;
+  }
+  .nav a::after {
+    content: ''; position: absolute; left: 50%; bottom: -2px;
+    width: 0; height: 1px; background: var(--c-accent);
+    transition: all 0.3s ease;
+  }
+  .nav a:hover { color: var(--c-accent); }
+  .nav a:hover::after { left: 0; width: 100%; }
+  .header-cta { display: flex; align-items: center; gap: 14px; }
+  .tel-block { text-align: right; line-height: 1.3; }
+  .tel-label { font-size: 9px; letter-spacing: 0.25em; color: var(--c-ink-mute); margin-bottom: 2px; }
+  .tel-num {
+    font-family: var(--font-serif); font-size: 17px;
+    color: var(--c-accent); font-weight: 500; letter-spacing: 0.04em;
+  }
+  .reserve-btn {
+    background: var(--c-accent); color: var(--c-cream);
+    padding: 13px 20px; font-size: 11px; letter-spacing: 0.2em;
+    font-weight: 500; transition: background 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .reserve-btn:hover { background: var(--c-bg-deep); }
+  .hamburger { display: none; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+  .hamburger span { width: 22px; height: 1px; background: var(--c-ink); transition: 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* mobile drawer */
+  .mobile-drawer {
+    position: fixed; top: 0; right: -100%;
+    width: 80%; max-width: 320px; height: 100vh; height: 100dvh;
+    background: var(--c-bg-deep); color: var(--c-cream);
+    z-index: 99; padding: 80px 32px 40px;
+    transition: right 0.4s ease;
+    display: flex; flex-direction: column; gap: 4px;
+    overflow-y: auto;
+  }
+  .mobile-drawer.open { right: 0; }
+  .mobile-drawer a {
+    padding: 16px 0; border-bottom: 0.5px solid rgba(240,235,216,0.15);
+    font-size: 13px; letter-spacing: 0.15em;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .mobile-drawer a span:last-child { font-family: var(--font-display); font-size: 10px; opacity: 0.5; letter-spacing: 0.25em; }
+  .mobile-drawer-cta {
+    margin-top: 32px; padding: 18px;
+    background: var(--c-accent); color: var(--c-cream);
+    text-align: center; font-size: 12px; letter-spacing: 0.25em;
+    border-radius: 4px;
+  }
+  .mobile-drawer-tel {
+    margin-top: 16px; text-align: center; padding: 16px;
+    border: 1px solid rgba(240,235,216,0.3);
+  }
+  .mobile-drawer-tel small { font-size: 10px; letter-spacing: 0.2em; opacity: 0.7; font-family: var(--font-display); }
+  .mobile-drawer-tel b { display: block; font-family: var(--font-serif); font-size: 20px; font-weight: 500; margin-top: 4px; letter-spacing: 0.05em; }
+
+  /* === HERO === */
+  .hero {
+    position: relative; height: 100vh; height: 100dvh;
+    min-height: 600px; max-height: 900px;
+    overflow: hidden; background: var(--c-bg-deep);
+  }
+  .hero-media { position: absolute; inset: 0; }
+  .hero-media video {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.72) saturate(1.05);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(13,40,24,0.3) 0%, rgba(13,40,24,0.05) 35%, rgba(13,40,24,0.7) 100%),
+      linear-gradient(90deg, rgba(13,40,24,0.5) 0%, rgba(13,40,24,0.0) 50%);
+  }
+  .hero-frame {
+    position: absolute; inset: 24px;
+    border: 1px solid rgba(240,235,216,0.18);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: absolute; left: 80px; bottom: 100px; right: 80px;
+    color: var(--c-cream); z-index: 3;
+    animation: fadeUp 1.4s 0.3s ease-out both;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.4em; opacity: 0.9; margin-bottom: 28px;
+    color: var(--c-accent-light);
+  }
+  .hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--c-accent-light); }
+  .hero-title {
+    font-family: var(--font-serif); font-size: 56px; font-weight: 300;
+    line-height: 1.55; letter-spacing: 0.08em;
+    margin-bottom: 26px; max-width: 760px;
+  }
+  .hero-sub {
+    font-size: 14px; line-height: 2.2; max-width: 480px;
+    opacity: 0.92; letter-spacing: 0.08em; font-weight: 300;
+  }
+  .hero-side {
+    position: absolute; right: 40px; top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl; color: var(--c-cream);
+    font-family: var(--font-display); font-size: 10px;
+    letter-spacing: 0.5em; opacity: 0.55; z-index: 3;
+  }
+  .scroll-cue {
+    position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+    color: var(--c-cream); font-family: var(--font-display);
+    font-size: 10px; letter-spacing: 0.4em; z-index: 3; opacity: 0.7;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .scroll-cue::after {
+    content: ''; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--c-cream), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  /* === STATUS BAR === */
+  .status-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr) 1.4fr;
+    background: var(--c-bg-deep);
+    color: var(--c-cream);
+    position: relative; z-index: 5;
+  }
+  .status-cell {
+    padding: 26px 22px;
+    border-right: 1px solid rgba(240,235,216,0.1);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .status-cell:last-child {
+    background: var(--c-accent);
+    cursor: pointer;
+    transition: background 0.3s;
+    flex-direction: row; align-items: center; justify-content: space-between;
+  }
+  .status-cell:last-child:hover { background: #1d4029; }
+  .status-label {
+    font-family: var(--font-display); font-size: 10px;
+    letter-spacing: 0.3em; color: var(--c-accent-light);
+    margin-bottom: 8px;
+  }
+  .status-value {
+    font-family: var(--font-serif); font-size: 19px;
+    font-weight: 400; line-height: 1.4;
+  }
+  .status-sub { font-size: 11px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.05em; }
+  .status-cta { display: flex; flex-direction: column; gap: 4px; }
+  .status-cta-main { font-family: var(--font-serif); font-size: 17px; letter-spacing: 0.1em; }
+  .status-cta-sub { font-size: 10px; opacity: 0.85; letter-spacing: 0.2em; font-family: var(--font-display); }
+  .status-cta-arrow {
+    width: 44px; height: 44px; border: 1px solid rgba(240,235,216,0.5);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s; flex-shrink: 0;
+  }
+  .status-cell:last-child:hover .status-cta-arrow { transform: translateX(6px); }
+
+  /* === SECTION COMMON === */
+  section { padding: 130px 80px; position: relative; }
+  .sec-head { margin-bottom: 72px; }
+  .sec-head.center { text-align: center; }
+  .sec-num {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.4em; color: var(--c-gold);
+    margin-bottom: 16px; display: inline-flex; align-items: center; gap: 14px;
+  }
+  .sec-num::before { content: ''; width: 30px; height: 1px; background: var(--c-gold); }
+  .sec-head.center .sec-num::after { content: ''; width: 30px; height: 1px; background: var(--c-gold); }
+  .sec-title {
+    font-family: var(--font-serif); font-size: 36px;
+    font-weight: 400; letter-spacing: 0.1em;
+    color: var(--c-accent); line-height: 1.55;
+  }
+  .sec-sub {
+    font-size: 13px; color: var(--c-ink-soft);
+    margin-top: 16px; letter-spacing: 0.08em;
+  }
+
+  /* === NEWS === */
+  .news-section { padding: 100px 80px; background: var(--c-bg-paper); }
+  .news-section .sec-head {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 48px;
+  }
+  .news-section .sec-title { font-size: 30px; }
+  .news-view-all {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.3em; color: var(--c-accent);
+    display: inline-flex; align-items: center; gap: 10px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--c-accent);
+  }
+  .news-list { border-top: 1px solid var(--c-line); }
+  .news-row {
+    display: grid; grid-template-columns: 130px 100px 1fr 28px;
+    align-items: center; gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--c-line);
+    transition: padding-left 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+  }
+  .news-row:hover { padding-left: 12px; background: rgba(45,90,61,0.03); }
+  .news-date {
+    font-family: var(--font-serif); font-size: 13px;
+    color: var(--c-ink-soft); letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+  }
+  .news-cat {
+    font-size: 10px; letter-spacing: 0.18em;
+    padding: 5px 0; text-align: center;
+    border: 0.5px solid var(--c-accent); color: var(--c-accent);
+  }
+  .news-cat.event { border-color: var(--c-gold); color: var(--c-gold); }
+  .news-cat.info { border-color: var(--c-ink-mute); color: var(--c-ink-mute); }
+  .news-title { font-size: 14px; color: var(--c-ink); letter-spacing: 0.05em; line-height: 1.7; }
+  .news-arrow { color: var(--c-ink-mute); display: flex; justify-content: flex-end; }
+
+  /* === CONCEPT === */
+  .concept-section { background: var(--c-bg); padding: 150px 80px; }
+  .concept-grid {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: 80px; align-items: center;
+  }
+  .concept-visual { position: relative; }
+  .concept-visual img {
+    width: 100%; height: 560px; object-fit: cover;
+    object-position: center;
+  }
+  .concept-visual::before {
+    content: ''; position: absolute;
+    top: -28px; left: -28px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--c-accent);
+    z-index: -1;
+  }
+  .concept-label {
+    position: absolute; left: -28px; bottom: 36px;
+    background: var(--c-bg-deep); color: var(--c-cream);
+    padding: 18px 26px;
+    font-family: var(--font-serif);
+  }
+  .concept-label-en {
+    font-family: var(--font-display); font-size: 10px;
+    letter-spacing: 0.3em; color: var(--c-accent-light);
+    margin-bottom: 4px;
+  }
+  .concept-label-yr { font-family: var(--font-serif); font-size: 22px; letter-spacing: 0.08em; }
+  .concept-text .sec-title { font-size: 34px; line-height: 1.65; margin-bottom: 32px; }
+  .concept-lead {
+    font-family: var(--font-serif); font-size: 16px;
+    line-height: 2.3; color: var(--c-ink); letter-spacing: 0.08em;
+    margin-bottom: 24px;
+  }
+  .concept-body {
+    font-size: 13px; line-height: 2.2;
+    color: var(--c-ink-soft); letter-spacing: 0.05em;
+  }
+  .concept-sign {
+    margin-top: 36px; padding-top: 22px;
+    border-top: 0.5px solid var(--c-line);
+    display: flex; gap: 36px;
+  }
+  .sign-item { }
+  .sign-num { font-family: var(--font-serif); font-size: 32px; color: var(--c-accent); font-weight: 500; line-height: 1; }
+  .sign-label { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.2em; color: var(--c-ink-mute); margin-top: 6px; }
+
+  /* === COURSES === */
+  .courses-section { background: var(--c-bg-paper); }
+  .courses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .course-card {
+    background: var(--c-bg); overflow: hidden;
+    transition: transform 0.4s ease;
+  }
+  .course-card:hover { transform: translateY(-6px); }
+  .course-visual { position: relative; height: 320px; overflow: hidden; }
+  .course-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: center;
+    transition: transform 0.8s ease;
+  }
+  .course-card:hover .course-visual img { transform: scale(1.05); }
+  .course-tag {
+    position: absolute; top: 22px; left: 22px;
+    background: var(--c-cream); color: var(--c-accent);
+    padding: 7px 14px; font-family: var(--font-display);
+    font-size: 10px; letter-spacing: 0.25em;
+  }
+  .course-body { padding: 38px 34px 42px; }
+  .course-en {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.3em; color: var(--c-gold);
+    margin-bottom: 10px;
+  }
+  .course-name {
+    font-family: var(--font-serif); font-size: 22px;
+    font-weight: 400; color: var(--c-accent);
+    letter-spacing: 0.08em; margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .course-desc {
+    font-size: 13px; line-height: 2; color: var(--c-ink-soft);
+    margin-bottom: 26px;
+  }
+  .course-specs {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding-top: 22px; border-top: 0.5px solid var(--c-line);
+  }
+  .spec { border-right: 0.5px solid var(--c-line); padding: 0 14px; }
+  .spec:first-child { padding-left: 0; }
+  .spec:last-child { border-right: none; padding-right: 0; }
+  .spec-label {
+    font-family: var(--font-display); font-size: 10px;
+    letter-spacing: 0.2em; color: var(--c-ink-mute);
+    margin-bottom: 6px;
+  }
+  .spec-val {
+    font-family: var(--font-serif); font-size: 19px;
+    color: var(--c-accent); font-weight: 400;
+  }
+  .spec-val small { font-size: 11px; margin-left: 2px; color: var(--c-ink-soft); }
+  .course-more {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 26px;
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.25em; color: var(--c-accent);
+    padding-bottom: 4px; border-bottom: 1px solid var(--c-accent);
+  }
+
+  /* === FACILITY === */
+  .facility-section { background: var(--c-bg); }
+  .fac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .fac { cursor: pointer; transition: transform 0.4s ease; }
+  .fac:hover { transform: translateY(-4px); }
+  .fac-visual { height: 260px; overflow: hidden; margin-bottom: 22px; position: relative; }
+  .fac-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .fac:hover .fac-visual img { transform: scale(1.06); }
+  .fac-visual::after {
+    content: ''; position: absolute; inset: 0;
+    border: 1px solid rgba(240,235,216,0.0);
+    transition: all 0.3s ease;
+  }
+  .fac:hover .fac-visual::after { inset: 12px; border-color: rgba(240,235,216,0.5); }
+  .fac-num {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.3em; color: var(--c-gold);
+    margin-bottom: 6px;
+  }
+  .fac-name {
+    font-family: var(--font-serif); font-size: 20px;
+    color: var(--c-accent); margin-bottom: 4px;
+    letter-spacing: 0.08em; font-weight: 400;
+  }
+  .fac-en { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.2em; color: var(--c-ink-mute); margin-bottom: 12px; }
+  .fac-desc { font-size: 12.5px; line-height: 2; color: var(--c-ink-soft); }
+
+  /* === GALLERY === */
+  .gallery-section {
+    background: var(--c-bg-deep);
+    color: var(--c-cream);
+    position: relative; overflow: hidden;
+  }
+  .gallery-section .sec-title { color: var(--c-cream); }
+  .gallery-section .sec-num { color: var(--c-accent-light); }
+  .gallery-section .sec-num::before,
+  .gallery-section .sec-head.center .sec-num::after { background: var(--c-accent-light); }
+  .gallery-section .sec-sub { color: var(--c-accent-light); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: 240px 240px;
+    gap: 12px;
+  }
+  .gallery-grid > div {
+    overflow: hidden; position: relative; cursor: pointer;
+  }
+  .gallery-grid img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .gallery-grid > div:hover img { transform: scale(1.06); }
+  .gal-tall { grid-row: 1 / span 2; }
+  .gal-overlay {
+    position: absolute; inset: 0;
+    background: rgba(13,40,24,0.0);
+    transition: background 0.3s;
+    display: flex; align-items: flex-end; padding: 18px;
+  }
+  .gallery-grid > div:hover .gal-overlay { background: rgba(13,40,24,0.35); }
+  .gal-caption {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.25em; color: var(--c-cream);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-grid > div:hover .gal-caption { opacity: 1; }
+  .gallery-more {
+    display: inline-flex; align-items: center; gap: 12px;
+    margin: 36px auto 0; padding: 14px 30px;
+    border: 1px solid rgba(240,235,216,0.4);
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.3em; color: var(--c-cream);
+    transition: all 0.3s ease;
+  }
+  .gallery-more:hover { background: rgba(240,235,216,0.1); border-color: var(--c-cream); }
+  .gallery-more-wrap { text-align: center; }
+
+  /* === PLANS === */
+  .plans-section { background: var(--c-bg-paper); }
+  .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .plan {
+    position: relative; height: 340px; overflow: hidden;
+    cursor: pointer; color: var(--c-cream);
+  }
+  .plan img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; transition: transform 0.8s ease;
+  }
+  .plan:hover img { transform: scale(1.06); }
+  .plan-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(13,40,24,0.15) 30%, rgba(13,40,24,0.85) 100%);
+  }
+  .plan-content {
+    position: absolute; left: 34px; right: 34px; bottom: 34px; z-index: 2;
+  }
+  .plan-num {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.3em; color: var(--c-accent-light);
+    margin-bottom: 12px;
+  }
+  .plan-title {
+    font-family: var(--font-serif); font-size: 26px;
+    font-weight: 400; letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .plan-desc { font-size: 12px; line-height: 1.95; opacity: 0.92; letter-spacing: 0.05em; }
+  .plan-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 18px; font-family: var(--font-display);
+    font-size: 11px; letter-spacing: 0.25em;
+    color: var(--c-cream); padding-bottom: 4px;
+    border-bottom: 1px solid var(--c-accent-light);
+  }
+
+  /* === DRESS + FAQ === */
+  .info-section { background: var(--c-bg); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; }
+  .dress-card {
+    background: var(--c-bg-paper);
+    padding: 44px 40px; position: relative;
+    border-left: 2px solid var(--c-accent);
+  }
+  .dress-num {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.3em; color: var(--c-gold); margin-bottom: 14px;
+  }
+  .dress-body { font-size: 13px; line-height: 2.2; color: var(--c-ink-soft); }
+  .dress-list { margin-top: 22px; padding-top: 18px; border-top: 0.5px solid var(--c-line); }
+  .dress-list li {
+    font-size: 12px; padding: 7px 0 7px 22px; position: relative;
+    list-style: none; color: var(--c-ink); line-height: 1.8;
+  }
+  .dress-list li::before {
+    content: '◇'; position: absolute; left: 0; top: 7px;
+    color: var(--c-gold); font-size: 10px;
+  }
+  .faq-item {
+    border-bottom: 0.5px solid var(--c-line);
+    cursor: pointer; transition: padding 0.3s ease;
+  }
+  .faq-item.open { padding-bottom: 14px; }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 4px; font-size: 14px; color: var(--c-ink);
+    letter-spacing: 0.05em; gap: 16px;
+  }
+  .faq-q-text { line-height: 1.6; }
+  .faq-q-icon {
+    color: var(--c-accent); font-size: 18px; line-height: 1;
+    transition: transform 0.3s ease; flex-shrink: 0;
+    width: 18px; height: 18px; position: relative;
+  }
+  .faq-q-icon::before, .faq-q-icon::after {
+    content: ''; position: absolute; background: var(--c-accent);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .faq-q-icon::before { width: 14px; height: 1px; }
+  .faq-q-icon::after { width: 1px; height: 14px; transition: transform 0.3s ease; }
+  .faq-item.open .faq-q-icon::after { transform: translate(-50%, -50%) scaleY(0); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    font-size: 12.5px; line-height: 2;
+    color: var(--c-ink-soft);
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 4px;
+  }
+  .faq-item.open .faq-a { max-height: 240px; padding: 0 4px 14px; }
+
+  /* === ACCESS === */
+  .access-section { padding: 0; background: var(--c-bg-paper); }
+  .access-grid { display: grid; grid-template-columns: 1fr 1.1fr; min-height: 600px; }
+  .access-info { padding: 100px 80px; }
+  .access-info .sec-title { font-size: 30px; margin-bottom: 0; }
+  .access-addr {
+    font-family: var(--font-serif); font-size: 15px;
+    color: var(--c-ink); line-height: 2.2;
+    margin-top: 32px; letter-spacing: 0.08em;
+    padding-bottom: 26px; border-bottom: 0.5px solid var(--c-line);
+  }
+  .access-addr .zip { font-family: var(--font-display); font-size: 13px; color: var(--c-ink-soft); }
+  .ic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .ic {
+    padding: 22px 20px; background: var(--c-bg);
+    border-left: 2px solid var(--c-gold);
+  }
+  .ic-icon { font-size: 18px; color: var(--c-gold); margin-bottom: 10px; height: 22px; display: flex; align-items: center; }
+  .ic-route { font-size: 11px; color: var(--c-ink-mute); letter-spacing: 0.1em; margin-bottom: 4px; }
+  .ic-time {
+    font-family: var(--font-serif); font-size: 18px;
+    color: var(--c-accent); font-weight: 400; letter-spacing: 0.05em;
+  }
+  .ic-detail { font-size: 11px; color: var(--c-ink-soft); margin-top: 4px; }
+  .parking-info {
+    margin-top: 28px; padding: 18px 22px;
+    background: var(--c-bg); display: flex; gap: 18px; align-items: center;
+  }
+  .parking-icon {
+    width: 44px; height: 44px; border: 1px solid var(--c-accent);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: var(--c-accent); font-size: 18px; flex-shrink: 0;
+  }
+  .parking-label { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.25em; color: var(--c-ink-mute); }
+  .parking-val { font-family: var(--font-serif); font-size: 15px; color: var(--c-accent); margin-top: 2px; letter-spacing: 0.05em; }
+  .access-map { background: #d8dcc8; position: relative; overflow: hidden; min-height: 600px; }
+  .access-map iframe { width: 100%; height: 100%; border: none; filter: grayscale(0.25) sepia(0.08); }
+
+  /* === MULTI LINKS === */
+  .multi-section { background: var(--c-bg); padding: 100px 80px; }
+  .multi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+  .multi-link {
+    background: var(--c-bg-paper); padding: 32px 26px;
+    cursor: pointer; transition: background 0.3s ease;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .multi-link:hover { background: var(--c-cream); }
+  .multi-icon { font-size: 22px; color: var(--c-accent); margin-bottom: 10px; height: 26px; display: flex; align-items: center; }
+  .multi-en { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.25em; color: var(--c-gold); }
+  .multi-jp { font-family: var(--font-serif); font-size: 16px; color: var(--c-accent); letter-spacing: 0.08em; }
+  .multi-arrow { margin-top: auto; padding-top: 16px; color: var(--c-ink-mute); }
+
+  /* === LINE CTA === */
+  .line-section {
+    background: linear-gradient(135deg, #06c755 0%, #04a347 100%);
+    color: #fff; padding: 44px 80px;
+    display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+  }
+  .line-content { display: flex; align-items: center; gap: 22px; }
+  .line-icon {
+    width: 60px; height: 60px; background: #fff;
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    color: #06c755; font-size: 28px; font-weight: 700; font-family: var(--font-display);
+    flex-shrink: 0;
+  }
+  .line-title {
+    font-family: var(--font-serif); font-size: 21px;
+    margin-bottom: 4px; letter-spacing: 0.08em;
+  }
+  .line-sub { font-size: 12px; opacity: 0.92; line-height: 1.8; }
+  .line-btn {
+    background: #fff; color: #06c755;
+    padding: 16px 30px; font-family: var(--font-display);
+    font-size: 12px; letter-spacing: 0.25em; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: transform 0.3s; flex-shrink: 0;
+  }
+  .line-btn:hover { transform: translateX(4px); }
+
+  /* === FOOTER === */
+  .footer {
+    background: var(--c-bg-deep);
+    color: var(--c-cream); padding: 90px 80px 32px;
+    position: relative;
+  }
+  .footer::before {
+    content: ''; position: absolute; top: 0; left: 80px; right: 80px;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--c-accent-light), transparent);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 50px; margin-bottom: 50px;
+  }
+  .footer-brand-en {
+    font-family: var(--font-display); font-size: 21px;
+    letter-spacing: 0.22em; color: var(--c-cream); margin-bottom: 6px; font-weight: 500;
+  }
+  .footer-brand-jp {
+    font-family: var(--font-serif); font-size: 12px;
+    color: var(--c-accent-light); letter-spacing: 0.08em; margin-bottom: 28px;
+  }
+  .footer-addr {
+    font-size: 12px; line-height: 2.2;
+    color: rgba(240,235,216,0.75); margin-bottom: 20px;
+  }
+  .footer-tel-block {
+    padding: 14px 20px; border: 1px solid rgba(240,235,216,0.2);
+    display: inline-block; margin-bottom: 22px;
+  }
+  .footer-tel-label { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.25em; color: var(--c-accent-light); margin-bottom: 4px; }
+  .footer-tel-num { font-family: var(--font-serif); font-size: 20px; color: var(--c-cream); letter-spacing: 0.05em; }
+  .footer-tel-hour { font-size: 10px; color: rgba(240,235,216,0.6); margin-top: 4px; letter-spacing: 0.05em; }
+  .footer-col-title {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.3em; color: var(--c-accent-light);
+    margin-bottom: 18px; padding-bottom: 10px;
+    border-bottom: 0.5px solid rgba(184,200,156,0.2);
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li {
+    font-size: 12px; padding: 7px 0;
+    color: rgba(240,235,216,0.75); cursor: pointer;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+  .footer-col li:hover { color: var(--c-cream); padding-left: 6px; }
+  .footer-social { display: flex; gap: 10px; margin-top: 8px; }
+  .social-icon {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(240,235,216,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--c-cream); font-size: 15px;
+    transition: all 0.3s ease; cursor: pointer;
+  }
+  .social-icon:hover { background: var(--c-accent-light); color: var(--c-bg-deep); border-color: var(--c-accent-light); }
+  .footer-bottom {
+    padding-top: 26px;
+    border-top: 0.5px solid rgba(240,235,216,0.15);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; color: rgba(240,235,216,0.5);
+    letter-spacing: 0.1em; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .footer-links a { transition: color 0.2s; }
+  .footer-links a:hover { color: var(--c-cream); }
+
+  /* === Fixed Side Reserve === */
+  .fixed-reserve {
+    position: fixed; right: 0; top: 50%;
+    transform: translateY(-50%); z-index: 50;
+    writing-mode: vertical-rl;
+    background: var(--c-accent); color: var(--c-cream);
+    padding: 24px 14px; font-family: var(--font-display);
+    font-size: 12px; letter-spacing: 0.4em; cursor: pointer;
+    transition: background 0.3s;
+  }
+  .fixed-reserve:hover { background: var(--c-bg-deep); }
+
+  /* ====================================================
+     MOBILE (≤ 768px) — mobile-first finalization
+     ==================================================== */
+  @media (max-width: 1024px) {
+    .nav, .tel-block, .reserve-btn { display: none; }
+    .site-header { grid-template-columns: 1fr auto; gap: 16px; padding: 14px 20px; }
+    .site-header.scrolled { padding: 10px 20px; }
+    .hamburger { display: flex; }
+    .brand-mark { width: 36px; height: 36px; font-size: 16px; }
+    .brand-en { font-size: 11px; letter-spacing: 0.18em; }
+    .brand-jp { font-size: 9px; }
+
+    .hero { min-height: 560px; }
+    .hero-frame { inset: 16px; }
+    .hero-content { left: 24px; right: 24px; bottom: 80px; }
+    .hero-eyebrow { font-size: 9px; letter-spacing: 0.3em; margin-bottom: 20px; }
+    .hero-eyebrow::before { width: 24px; }
+    .hero-title { font-size: 30px; line-height: 1.6; letter-spacing: 0.06em; margin-bottom: 20px; }
+    .hero-sub { font-size: 12px; line-height: 2; letter-spacing: 0.05em; }
+    .hero-side { display: none; }
+    .scroll-cue { font-size: 9px; bottom: 22px; }
+    .scroll-cue::after { height: 28px; }
+
+    .status-bar { grid-template-columns: 1fr 1fr; }
+    .status-cell { padding: 18px 16px; border-bottom: 1px solid rgba(240,235,216,0.1); }
+    .status-cell:nth-child(2) { border-right: none; }
+    .status-cell:nth-child(4) { border-right: none; }
+    .status-cell:last-child { grid-column: 1 / -1; border-bottom: none; padding: 22px 20px; }
+    .status-label { font-size: 9px; letter-spacing: 0.25em; }
+    .status-value { font-size: 17px; }
+    .status-sub { font-size: 10px; }
+    .status-cta-main { font-size: 15px; }
+    .status-cta-arrow { width: 38px; height: 38px; }
+
+    section { padding: 80px 24px; }
+    .sec-head { margin-bottom: 48px; }
+    .sec-title { font-size: 24px; letter-spacing: 0.08em; line-height: 1.7; }
+    .sec-num { font-size: 10px; letter-spacing: 0.3em; }
+    .sec-sub { font-size: 12px; }
+
+    /* News */
+    .news-section { padding: 70px 24px; }
+    .news-section .sec-head { margin-bottom: 32px; }
+    .news-section .sec-title { font-size: 22px; }
+    .news-row {
+      grid-template-columns: 1fr 18px;
+      grid-template-rows: auto auto;
+      gap: 8px 14px; padding: 18px 0;
+    }
+    .news-date { font-size: 11px; grid-column: 1 / 2; grid-row: 1; }
+    .news-cat { grid-column: 1 / 2; grid-row: 1; justify-self: end; font-size: 9px; padding: 4px 10px; width: auto; }
+    .news-title { grid-column: 1 / 3; grid-row: 2; font-size: 13px; line-height: 1.75; }
+    .news-arrow { grid-column: 2; grid-row: 1; }
+    .news-row:hover { padding-left: 0; }
+
+    /* Concept */
+    .concept-section { padding: 80px 24px; }
+    .concept-grid { grid-template-columns: 1fr; gap: 48px; }
+    .concept-visual { margin-left: 14px; }
+    .concept-visual img { height: 380px; }
+    .concept-visual::before { top: -14px; left: -14px; }
+    .concept-label { left: -14px; bottom: 24px; padding: 14px 20px; }
+    .concept-label-yr { font-size: 18px; }
+    .concept-text .sec-title { font-size: 22px; margin-bottom: 26px; }
+    .concept-lead { font-size: 14px; line-height: 2.1; }
+    .concept-body { font-size: 12.5px; }
+    .concept-sign { gap: 24px; flex-wrap: wrap; }
+    .sign-num { font-size: 26px; }
+
+    /* Courses */
+    .courses-grid { grid-template-columns: 1fr; gap: 24px; }
+    .course-visual { height: 240px; }
+    .course-body { padding: 30px 26px 36px; }
+    .course-name { font-size: 19px; }
+    .course-desc { font-size: 12.5px; }
+    .spec { padding: 0 10px; }
+    .spec-val { font-size: 17px; }
+    .spec-label { font-size: 9px; }
+
+    /* Facility */
+    .fac-grid { grid-template-columns: 1fr; gap: 36px; }
+    .fac-visual { height: 240px; }
+
+    /* Gallery */
+    .gallery-section { padding: 80px 24px; }
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 180px 180px 180px;
+      gap: 8px;
+    }
+    .gal-tall { grid-row: auto; grid-column: 1 / -1; }
+    .gal-overlay { padding: 14px; }
+    .gal-caption { opacity: 1; font-size: 10px; }
+
+    /* Plans */
+    .plan-grid { grid-template-columns: 1fr; gap: 18px; }
+    .plan { height: 280px; }
+    .plan-content { left: 24px; right: 24px; bottom: 24px; }
+    .plan-title { font-size: 22px; }
+    .plan-desc { font-size: 11.5px; }
+
+    /* Info */
+    .info-grid { grid-template-columns: 1fr; gap: 48px; }
+    .dress-card { padding: 32px 26px; }
+
+    /* Access */
+    .access-grid { grid-template-columns: 1fr; min-height: auto; }
+    .access-info { padding: 70px 24px; }
+    .access-info .sec-title { font-size: 22px; }
+    .access-addr { font-size: 13px; margin-top: 26px; }
+    .ic-grid { gap: 12px; }
+    .ic { padding: 18px 16px; }
+    .ic-time { font-size: 16px; }
+    .access-map { min-height: 360px; }
+
+    /* Multi */
+    .multi-section { padding: 70px 24px; }
+    .multi-grid { grid-template-columns: 1fr 1fr; }
+    .multi-link { padding: 26px 22px; }
+
+    /* LINE */
+    .line-section { padding: 36px 24px; grid-template-columns: 1fr; gap: 22px; text-align: center; }
+    .line-content { flex-direction: column; gap: 16px; }
+    .line-title { font-size: 18px; }
+    .line-sub { font-size: 11.5px; }
+    .line-btn { justify-content: center; padding: 14px 24px; }
+
+    /* Footer */
+    .footer { padding: 70px 24px 26px; }
+    .footer::before { left: 24px; right: 24px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; margin-bottom: 36px; }
+    .footer-top > div:first-child { grid-column: 1 / -1; margin-bottom: 12px; }
+    .footer-brand-en { font-size: 18px; }
+    .footer-addr { font-size: 11.5px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .footer-links { gap: 18px; }
+
+    .fixed-reserve { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .footer-top { grid-template-columns: 1fr; gap: 28px; }
+    .footer-top > div:first-child { margin-bottom: 4px; }
+    .gallery-grid { grid-template-rows: 160px 160px 160px; }
+    .multi-grid { grid-template-columns: 1fr; }
+    .ic-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="header">
+  <div class="brand">
+    <div class="brand-mark">C</div>
+    <div class="brand-text">
+      <span class="brand-en">SAMPLE GOLF CLUB</span>
+      <span class="brand-jp">サンプルゴルフ倶楽部</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="#course">コース</a>
+    <a href="#facility">施設</a>
+    <a href="#plan">プラン</a>
+    <a href="#access">アクセス</a>
+    <a href="#info">ご利用案内</a>
+    <a href="#member">会員のご案内</a>
+  </nav>
+  <div class="header-cta">
+    <div class="tel-block">
+      <div class="tel-label">RESERVATION</div>
+      <div class="tel-num">0000-11-2222</div>
+    </div>
+    <button class="reserve-btn">
+      WEB予約
+      <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- mobile drawer -->
+<aside class="mobile-drawer" id="drawer">
+  <a href="#course" class="dr-link"><span>コース</span><span>COURSE</span></a>
+  <a href="#facility" class="dr-link"><span>施設のご案内</span><span>FACILITY</span></a>
+  <a href="#plan" class="dr-link"><span>プラン</span><span>PLAN</span></a>
+  <a href="#access" class="dr-link"><span>アクセス</span><span>ACCESS</span></a>
+  <a href="#info" class="dr-link"><span>ご利用案内</span><span>INFO</span></a>
+  <a href="#member" class="dr-link"><span>会員のご案内</span><span>MEMBER</span></a>
+  <div class="mobile-drawer-cta">WEB予約</div>
+  <div class="mobile-drawer-tel">
+    <small>RESERVATION TEL</small>
+    <b>0000-11-2222</b>
+  </div>
+</aside>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-media">
+    <video autoplay muted loop playsinline poster="assets/concept.jpg">
+      <source src="assets/hero-bg.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-frame"></div>
+  <div class="hero-side">SAMPLE GOLF CLUB ・ SINCE 19xx</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">est. 19xx</div>
+    <h1 class="hero-title">山ふところに、<br>戦略の妙を、刻む。</h1>
+    <p class="hero-sub">緩やかな丘陵に広がる18ホール。<br>風と光と、木立と。<br>一打ごとに風景と対話する一日を。</p>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<!-- ============ STATUS BAR ============ -->
+<div class="status-bar">
+  <div class="status-cell">
+    <div class="status-label">TODAY ・ 5.12</div>
+    <div class="status-value">通常営業</div>
+    <div class="status-sub">スタート 6:30〜</div>
+  </div>
+  <div class="status-cell">
+    <div class="status-label">WEATHER</div>
+    <div class="status-value">晴 22℃</div>
+    <div class="status-sub">微風・絶好の一日</div>
+  </div>
+  <div class="status-cell">
+    <div class="status-label">COURSE</div>
+    <div class="status-value">良好</div>
+    <div class="status-sub">グリーン速度 9.5ft</div>
+  </div>
+  <div class="status-cell">
+    <div class="status-label">FROM ・ 5.13</div>
+    <div class="status-value">¥9,800〜</div>
+    <div class="status-sub">平日セルフ・昼食付</div>
+  </div>
+  <div class="status-cell">
+    <div class="status-cta">
+      <div class="status-cta-sub">RESERVATION</div>
+      <div class="status-cta-main">空き枠を確認する</div>
+    </div>
+    <div class="status-cta-arrow">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NEWS ============ -->
+<section class="news-section" id="news">
+  <div class="sec-head">
+    <div>
+      <div class="sec-num">NEWS</div>
+      <h2 class="sec-title">新着情報</h2>
+    </div>
+    <a class="news-view-all">
+      VIEW ALL
+      <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <div class="news-list">
+    <div class="news-row">
+      <span class="news-date">2026.05.10</span>
+      <span class="news-cat event">大会</span>
+      <span class="news-title">○○CUP 2026 開催決定（6月18日 - 10日）</span>
+      <span class="news-arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="news-row">
+      <span class="news-date">2026.05.01</span>
+      <span class="news-cat">プラン</span>
+      <span class="news-title">早朝スループレー受付を開始いたしました</span>
+      <span class="news-arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="news-row">
+      <span class="news-date">2026.04.18</span>
+      <span class="news-cat info">施設</span>
+      <span class="news-title">練習場リニューアル完了のお知らせ</span>
+      <span class="news-arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="news-row">
+      <span class="news-date">2026.04.02</span>
+      <span class="news-cat">お知らせ</span>
+      <span class="news-title">GW期間限定キャンペーン</span>
+      <span class="news-arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="news-row">
+      <span class="news-date">2026.03.20</span>
+      <span class="news-cat info">お知らせ</span>
+      <span class="news-title">会員権のご案内</span>
+      <span class="news-arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONCEPT ============ -->
+<section class="concept-section">
+  <div class="concept-grid">
+    <div class="concept-visual">
+      <img src="assets/concept.jpg" alt="フェアウェイの朝">
+      <div class="concept-label">
+        <div class="concept-label-en">EST.</div>
+        <div class="concept-label-yr">1986</div>
+      </div>
+    </div>
+    <div class="concept-text">
+      <div class="sec-num">CONCEPT</div>
+      <h2 class="sec-title">山と空と、<br>戦略を描く18ホール。</h2>
+      <p class="concept-lead">
+        ○○の地に、丘陵と木立を編み込むようにして広がる18ホール。
+      </p>
+      <p class="concept-body">
+        19xx年の開場以来、戦略性に富んだコースレイアウトで多くのゴルファーを魅了してきました。緩やかな起伏、巧みに配されたバンカー、池越えの一打──。<br>風景と対話しながら、自分自身の最良の一打を探す。それが、サンプルゴルフ俱楽部の一日です。
+      </p>
+      <div class="concept-sign">
+        <div class="sign-item">
+          <div class="sign-num">50</div>
+          <div class="sign-label">YEARS</div>
+        </div>
+        <div class="sign-item">
+          <div class="sign-num">18</div>
+          <div class="sign-label">HOLES ・ PAR 72</div>
+        </div>
+        <div class="sign-item">
+          <div class="sign-num">95</div>
+          <div class="sign-label">HA ・ 用地面積</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSES ============ -->
+<section class="courses-section" id="course">
+  <div class="sec-head center">
+    <div class="sec-num">OUR COURSES</div>
+    <h2 class="sec-title">2つのコース</h2>
+    <div class="sec-sub">西コース・東コース</div>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-visual">
+        <img src="assets/course-crownhills.jpg" alt="西コース">
+        <div class="course-tag">MAIN COURSE</div>
+      </div>
+      <div class="course-body">
+        <div class="course-en">WEST</div>
+        <h3 class="course-name">西コース</h3>
+        <p class="course-desc">○○道・△△ICから10分。緩やかな丘陵に広がる18ホール。○○チャンピオンシップ開催コースとして、戦略性と気品を兼ね備えた一日を。</p>
+        <div class="course-specs">
+          <div class="spec">
+            <div class="spec-label">HOLES</div>
+            <div class="spec-val">18</div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">PAR</div>
+            <div class="spec-val">72</div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">YARDS</div>
+            <div class="spec-val">7,021<small>y</small></div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">STYLE</div>
+            <div class="spec-val">丘陵</div>
+          </div>
+        </div>
+        <a class="course-more">
+          VIEW COURSE GUIDE
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-visual">
+        <img src="assets/course-taikodaira.jpg" alt="東コース">
+        <div class="course-tag">SISTER COURSE</div>
+      </div>
+      <div class="course-body">
+        <div class="course-en">EAST</div>
+        <h3 class="course-name">東コース</h3>
+        <p class="course-desc">○○道・■■ICから5分。自然に抱かれた、変化に富む18ホール。唯一の姉妹コースとして、相互利用特典をご用意。</p>
+        <div class="course-specs">
+          <div class="spec">
+            <div class="spec-label">HOLES</div>
+            <div class="spec-val">18</div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">PAR</div>
+            <div class="spec-val">72</div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">YARDS</div>
+            <div class="spec-val">6,685<small>y</small></div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">STYLE</div>
+            <div class="spec-val">丘陵</div>
+          </div>
+        </div>
+        <a class="course-more">
+          VIEW COURSE GUIDE
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACILITY ============ -->
+<section class="facility-section" id="facility">
+  <div class="sec-head center">
+    <div class="sec-num">FACILITY</div>
+    <h2 class="sec-title">施設のご案内</h2>
+    <div class="sec-sub">プレーの前後を、心地よく過ごす場所</div>
+  </div>
+  <div class="fac-grid">
+    <div class="fac">
+      <div class="fac-visual">
+        <img src="assets/fac-clubhouse.png" alt="クラブハウス">
+      </div>
+      <div class="fac-num">01</div>
+      <h3 class="fac-name">クラブハウス</h3>
+      <div class="fac-en">CLUBHOUSE</div>
+      <p class="fac-desc">プロのトーナメントも開催される、重厚感のある建築。ロッカー・浴場・パウダールームを完備し、プレー前後の時間を上質に。</p>
+    </div>
+    <div class="fac">
+      <div class="fac-visual">
+        <img src="assets/fac-restaurant.jpg" alt="レストラン">
+      </div>
+      <div class="fac-num">02</div>
+      <h3 class="fac-name">レストラン</h3>
+      <div class="fac-en">RESTAURANT</div>
+      <p class="fac-desc">地元食材を活かした、季節のコース料理。コースを一望できる特等席で、ラウンドの余韻を味わうひととき。</p>
+    </div>
+    <div class="fac">
+      <div class="fac-visual">
+        <img src="assets/fac-range.jpg" alt="練習場">
+      </div>
+      <div class="fac-num">03</div>
+      <h3 class="fac-name">練習場</h3>
+      <div class="fac-en">DRIVING RANGE</div>
+      <p class="fac-desc">2026年リニューアル完了。打席数を拡充し、アプローチ・バンカー練習エリアも充実。プレー前の調整に最適です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery-section">
+  <div class="sec-head center">
+    <div class="sec-num">GALLERY</div>
+    <h2 class="sec-title">四季の風景</h2>
+    <div class="sec-sub">移ろう自然と、変わらぬコースの美しさ</div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gal-tall">
+      <img src="assets/gallery-spring.jpg" alt="春のコース">
+      <div class="gal-overlay"><span class="gal-caption">SPRING</span></div>
+    </div>
+    <div>
+      <img src="assets/gallery-fairway.jpg" alt="フェアウェイ">
+      <div class="gal-overlay"><span class="gal-caption">FAIRWAY</span></div>
+    </div>
+    <div>
+      <img src="assets/gallery-green.jpg" alt="グリーン">
+      <div class="gal-overlay"><span class="gal-caption">GREEN</span></div>
+    </div>
+    <div>
+      <img src="assets/gallery-autumn.jpg" alt="秋のコース">
+      <div class="gal-overlay"><span class="gal-caption">AUTUMN</span></div>
+    </div>
+    <div>
+      <img src="assets/gallery-tee.jpg" alt="ティーグラウンド">
+      <div class="gal-overlay"><span class="gal-caption">TEEING GROUND</span></div>
+    </div>
+  </div>
+  <div class="gallery-more-wrap">
+    <a class="gallery-more">
+      VIEW ALL PHOTOS
+      <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="plans-section" id="plan">
+  <div class="sec-head center">
+    <div class="sec-num">PLANS</div>
+    <h2 class="sec-title">プランのご案内</h2>
+    <div class="sec-sub">大切な一日を、特別な体験に</div>
+  </div>
+  <div class="plan-grid">
+    <div class="plan">
+      <img src="assets/plan-competition.png" alt="コンペプラン">
+      <div class="plan-overlay"></div>
+      <div class="plan-content">
+        <div class="plan-num">PLAN ・ 01</div>
+        <h3 class="plan-title">コンペプラン</h3>
+        <p class="plan-desc">8名様以上から幹事様特典・記念品贈呈。表彰式会場のご利用も承ります。</p>
+        <a class="plan-cta">
+          VIEW DETAIL
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="plan">
+      <img src="assets/plan-party.png" alt="パーティープラン">
+      <div class="plan-overlay"></div>
+      <div class="plan-content">
+        <div class="plan-num">PLAN ・ 02</div>
+        <h3 class="plan-title">パーティープラン</h3>
+        <p class="plan-desc">ご宴会・記念パーティーに。コース料理と特別演出をご用意いたします。</p>
+        <a class="plan-cta">
+          VIEW DETAIL
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DRESS + FAQ ============ -->
+<section class="info-section" id="info">
+  <div class="info-grid">
+    <div>
+      <div class="sec-num">DRESS CODE</div>
+      <h2 class="sec-title" style="font-size:28px; margin-bottom: 32px;">ドレスコード</h2>
+      <div class="dress-card">
+        <p class="dress-body">
+          名門クラブの伝統と品格を保つため、お客様にはドレスコードのご協力をお願いしております。
+        </p>
+        <ul class="dress-list">
+          <li>来場時：ジャケット着用（夏季は除く）</li>
+          <li>NG：Tシャツ・短パン・サンダル</li>
+          <li>プレー中：ゴルフウェアの着用</li>
+          <li>クラブハウス内：スパイク禁止</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="sec-num">FAQ</div>
+      <h2 class="sec-title" style="font-size:28px; margin-bottom: 32px;">よくあるご質問</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">
+            <span class="faq-q-text">予約のキャンセル料はいつから発生しますか？</span>
+            <span class="faq-q-icon"></span>
+          </div>
+          <div class="faq-a">プレー日を含む7日前より、平日はお1人様あたり2,000円、土日祝日・特別料金日はお1人様あたり3,000円のキャンセル料が発生いたします。3組9名以上のご予約は1組あたり10,000円となります。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <span class="faq-q-text">クラブやシューズのレンタルはありますか？</span>
+            <span class="faq-q-icon"></span>
+          </div>
+          <div class="faq-a">クラブセット・シューズともレンタルをご用意しております。ご予約時にお申し付けください。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <span class="faq-q-text">ビジターでもプレーできますか？</span>
+            <span class="faq-q-icon"></span>
+          </div>
+          <div class="faq-a">ビジター様もご予約可能です。WEB予約・お電話よりお申し込みください。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <span class="faq-q-text">クラブバスの運行はありますか？</span>
+            <span class="faq-q-icon"></span>
+          </div>
+          <div class="faq-a">JR園部駅よりクラブバスを運行しております。詳細は予約時にご確認ください。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <span class="faq-q-text">宿泊施設はありますか？</span>
+            <span class="faq-q-icon"></span>
+          </div>
+          <div class="faq-a">クラブ提携の宿泊施設をご案内しております。連泊プレープランもご用意がございます。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACCESS ============ -->
+<section class="access-section" id="access">
+  <div class="access-grid">
+    <div class="access-info">
+      <div class="sec-num">ACCESS</div>
+      <h2 class="sec-title">アクセス</h2>
+      <div class="access-addr">
+        <div class="zip">〒123-4567</div>
+        ○○県××市△△町1-1-1
+      </div>
+      <div class="ic-grid">
+        <div class="ic">
+          <div class="ic-icon">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 17h14M7 17l1-7 1-2h6l1 2 1 7M6 13h12M8 17v2M16 17v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ic-route">○○道</div>
+          <div class="ic-time">△△IC ・ 10分</div>
+          <div class="ic-detail">T市内から約40分</div>
+        </div>
+        <div class="ic">
+          <div class="ic-icon">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M7 5h10v11H7zM5 20l3-4M19 20l-3-4M9 10h6M9 13h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ic-route">JR●●線</div>
+          <div class="ic-time">△駅 ・ 15分</div>
+          <div class="ic-detail">タクシー利用</div>
+        </div>
+      </div>
+      <div class="parking-info">
+        <div class="parking-icon">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 17V7h4a3 3 0 010 6H9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="parking-text">
+          <div class="parking-label">PARKING</div>
+          <div class="parking-val">無料駐車場 ・ 100台完備</div>
+        </div>
+      </div>
+    </div>
+    <div class="access-map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3326.9400189343987!2d-82.02229602432816!3d33.50293764653556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f9cd9fe8a776ed%3A0x519b380162b90517!2z44Kq44O844Ks44K544K_44O744OK44K344On44OK44Or44O744K044Or44OV44Kv44Op44OW!5e0!3m2!1sja!2sjp!4v1778564476375!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MULTI LINKS ============ -->
+<section class="multi-section" id="member">
+  <div class="sec-head center">
+    <div class="sec-num">INFORMATION</div>
+    <h2 class="sec-title">ご利用案内</h2>
+  </div>
+  <div class="multi-grid">
+    <div class="multi-link">
+      <div class="multi-icon">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 20a7 7 0 0114 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <div class="multi-en">MEMBERSHIP</div>
+      <div class="multi-jp">会員のご案内</div>
+      <div class="multi-arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="multi-link">
+      <div class="multi-icon">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 13h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <div class="multi-en">CAREER</div>
+      <div class="multi-jp">採用情報</div>
+      <div class="multi-arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="multi-link">
+      <div class="multi-icon">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="multi-en">CONTACT</div>
+      <div class="multi-jp">お問い合わせ</div>
+      <div class="multi-arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="multi-link">
+      <div class="multi-icon">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="multi-en">TERMS</div>
+      <div class="multi-jp">利用規約</div>
+      <div class="multi-arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LINE CTA ============ -->
+<section class="line-section">
+  <div class="line-content">
+    <div class="line-icon">L</div>
+    <div>
+      <div class="line-title">LINE公式アカウント</div>
+      <div class="line-sub">友だち追加で予約・お得な情報を、いち早くお届けいたします</div>
+    </div>
+  </div>
+  <button class="line-btn">
+    友だち追加
+    <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-en">SAMPLE GOLF CLUB</div>
+      <div class="footer-brand-jp">サンプルゴルフ倶楽部</div>
+      <div class="footer-addr">
+        〒123-4567<br>
+        ○○県××市△△町1-1-1<br>
+        営業時間：6:00 - 17:00（無休）
+      </div>
+      <div class="footer-tel-block">
+        <div class="footer-tel-label">RESERVATION</div>
+        <div class="footer-tel-num">0000-11-2222</div>
+        <div class="footer-tel-hour">受付：7:00 - 17:00</div>
+      </div>
+      <div class="footer-social">
+        <div class="social-icon" aria-label="Instagram">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </div>
+        <div class="social-icon" aria-label="Facebook">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M16 8h-3a2 2 0 00-2 2v12M8 13h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="social-icon" aria-label="X">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="social-icon" aria-label="YouTube">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">COURSE</div>
+      <ul>
+        <li>西コース</li>
+        <li>東コース</li>
+        <li>コースガイド</li>
+        <li>料金表</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">FACILITY</div>
+      <ul>
+        <li>クラブハウス</li>
+        <li>レストラン</li>
+        <li>練習場</li>
+        <li>フォトギャラリー</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">GUIDE</div>
+      <ul>
+        <li>アクセス</li>
+        <li>ご利用規約</li>
+        <li>会員のご案内</li>
+        <li>採用情報</li>
+        <li>お問い合わせ</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SAMPLE GOLF CLUB Golf Club.</span>
+    <div class="footer-links">
+      <a>プライバシーポリシー</a>
+      <a>個人情報の取り扱い</a>
+      <a>サイトマップ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Fixed Side Reserve Button -->
+<div class="fixed-reserve">RESERVATION ・ 予約</div>
+
+<script>
+  // Header scroll effect
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }, { passive: true });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const drawer = document.getElementById('drawer');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    drawer.classList.toggle('open');
+    document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+  });
+  drawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      drawer.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
